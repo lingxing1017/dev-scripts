@@ -188,8 +188,8 @@ recursive_extract() {
         return
     fi
     
-    # 添加空行，让不同目录的扫描更清晰
-    echo "" | tee -a "$LOG_FILE"
+    # 添加空行，让不同目录的扫描更清晰（仅在日志文件中）
+    echo "" >> "$LOG_FILE"
     log_info "扫描目录: $current_dir (深度: $depth)"
     
     local has_new_files=true
@@ -397,7 +397,9 @@ main() {
     log_info "总目录数: $(find "$TARGET_DIR" -type d | wc -l)"
     log_info "总大小: $(du -sh "$TARGET_DIR" | cut -f1)"
     
-    echo ""
+    if [ "$VERBOSE" = true ]; then
+        echo ""
+    fi
     log_success "详细日志已保存到: $LOG_FILE"
 }
 
